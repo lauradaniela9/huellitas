@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mascotas')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu(${activo})}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina">
+    <h1><i class="fa-solid fa-dog"></i> <span th:text="${titulo}">Mascotas</span></h1>
+    <a class="btn-huella" th:if="${usuarioActual.puedeRegistrarMascotas()}" th:href="@{/mascotas/nueva}"><i class="fa-solid fa-plus"></i> Registrar mascota</a>
+</div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form class="filtros" th:if="${conFiltros}" th:action="@{/mascotas}" method="get">
+    <input class="form-control" type="text" name="nombre" th:value="${nombre}" placeholder="Buscar por nombre">
+    <select class="form-select" name="estado" aria-label="Estado">
+        <option value="">Todos los estados</option>
+        <option th:each="e : ${estados}" th:value="${e.name()}" th:text="${e.etiqueta}" th:selected="${e == estadoElegido}">Rescatada</option>
+    </select>
+    <select class="form-select" name="especie" aria-label="Especie">
+        <option value="">Todas las especies</option>
+        <option th:each="e : ${especies}" th:value="${e}" th:text="${e}" th:selected="${e == especieElegida}">Perro</option>
+    </select>
+    <div class="botones">
+        <button class="btn-huella" type="submit">Buscar</button>
+        <a class="btn-huella btn-huella-suave" th:href="@{/mascotas}">Limpiar</a>
+    </div>
+</form>
+<p class="sin-resultados" th:if="${#lists.isEmpty(mascotas)}"><i class="fa-solid fa-paw"></i> <span th:text="${vacio != null} ? ${vacio} : 'No se encontraron mascotas'">No se encontraron mascotas</span></p>
+<div class="rejilla-mascotas">
+    <article class="tarjeta-mascota" th:each="m : ${mascotas}">
+        <div class="tm-foto">
+            <img th:if="${m.tieneFoto()}" loading="lazy" th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+            <div class="foto-defecto" th:unless="${m.tieneFoto()}"><i class="fa-solid fa-paw"></i></div>
+            <span class="tm-corazon"><i class="fa-solid fa-heart"></i></span>
+            <span class="tm-huella"><i class="fa-solid fa-paw"></i></span>
+            <span class="tm-alerta" th:if="${sinEvaluacion != null and sinEvaluacion.contains(m.id)}"><i class="fa-solid fa-triangle-exclamation"></i> Sin atención médica</span>
+        </div>
+        <div class="tm-titulo">
+            <span class="tm-nombre" th:title="${m.nombre}"><i class="fa-solid fa-paw"></i> <span th:text="${m.nombre}">Nombre</span></span>
+            <span class="tm-estado" th:classappend="${'estado-' + m.estado.name().toLowerCase()}"><i class="fa-solid fa-circle-check"></i> <span th:text="${m.estado.etiqueta}">Estado</span></span>
+        </div>
+        <div class="tm-dato"><span class="tm-icono"><i class="fa-solid fa-dog"></i></span> <span><span th:text="${m.especie}">Perro</span> · <span th:text="${m.edadTexto}">edad</span></span></div>
+        <div class="tm-dato tm-lugar"><span class="tm-icono"><i class="fa-solid fa-location-dot"></i></span> <span class="tm-texto" th:text="${m.lugarRescate}" th:title="${m.lugarRescate}">Lugar</span></div>
+        <div class="tm-dato"><span class="tm-icono"><i class="fa-solid fa-calendar-days"></i></span> <span>Ingreso: <span th:text="${m.fechaIngresoTexto}">01/01/2026</span></span></div>
+        <div class="tm-dato"><span class="tm-icono"><i class="fa-solid fa-user"></i></span> <span>Registrada por <span th:text="${m.registradaPor.nombre}">Persona</span></span></div>
+        <div class="tm-botones">
+            <a class="tm-ver" th:href="@{/mascotas/{id}(id=${m.id})}"><i class="fa-solid fa-clipboard-list"></i> Ver ficha</a>
+            <a class="tm-editar" th:if="${usuarioActual.puedeEditarFicha(m) and !m.estaBloqueada()}" th:href="@{/mascotas/{id}/editar(id=${m.id})}"><i class="fa-solid fa-pen"></i> Editar</a>
+        </div>
+    </article>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

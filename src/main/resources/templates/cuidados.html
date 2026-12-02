@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Registrar cuidado')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('cuidados')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-bowl-food"></i> Registrar cuidado</h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<section class="panel-form">
+    <form th:action="@{/cuidados}" method="post" class="form-ancho">
+        <div class="campo"><span class="etiqueta-campo">Mascota:</span>
+            <select class="form-select con-etiqueta-larga" name="mascotaId" required>
+                <option value="" disabled selected>Elige una mascota</option>
+                <option th:each="m : ${mascotas}" th:value="${m.id}" th:text="${m.nombre + ' (' + m.estado.etiqueta + ')'}">Mascota</option>
+            </select></div>
+        <div class="campo"><span class="etiqueta-campo">Cuidado:</span>
+            <select class="form-select con-etiqueta-larga" name="tipo" required>
+                <option value="" disabled selected>Elige una opción</option>
+                <option th:each="c : ${cuidados}" th:value="${c}" th:text="${c}">Paseo</option>
+            </select></div>
+        <div class="campo"><i class="icono fa-regular fa-comment"></i><input class="form-control" type="text" name="nota" placeholder="Nota (opcional)" maxlength="300"></div>
+        <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar cuidado</button>
+    </form>
+</section>
+<h2 class="mt-4">Lo que has registrado</h2>
+<p class="vacio" th:if="${#lists.isEmpty(registros)}">Todavía no has registrado cuidados.</p>
+<ul class="lista-simple" th:unless="${#lists.isEmpty(registros)}">
+    <li th:each="e : ${registros}"><span><a th:href="@{/mascotas/{id}(id=${e.mascota.id})}" th:text="${e.mascota.nombre}">Mascota</a>: <span th:text="${e.detalle}">Paseo</span></span><small th:text="${e.fechaTexto}">fecha</small></li>
+</ul>
+        </main>
+    </div>
+</div>
+</body>
+</html>

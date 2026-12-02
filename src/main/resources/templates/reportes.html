@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Reportes')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('reportes')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-chart-column"></i> Mascotas y solicitudes por estado</h1></div>
+<div class="estadisticas">
+    <div class="estadistica"><i class="fa-solid fa-dog"></i><strong th:text="${r['totalMascotas']}">0</strong><span>Mascotas registradas</span></div>
+    <div class="estadistica"><i class="fa-solid fa-house-chimney"></i><strong th:text="${r['adoptadas']}">0</strong><span>Adopciones entregadas</span></div>
+    <div class="estadistica"><i class="fa-solid fa-file-signature"></i><strong th:text="${r['totalSolicitudes']}">0</strong><span>Solicitudes recibidas</span></div>
+    <div class="estadistica"><i class="fa-solid fa-users"></i><strong th:text="${r['usuariosActivos']}">0</strong><span>Usuarios activos</span></div>
+</div>
+<div class="dos-columnas">
+    <section class="panel-form"><h2><i class="fa-solid fa-paw"></i> Mascotas por estado</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['mascotasPorEstado']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalMascotas']}">0</span></small></section>
+    <section class="panel-form"><h2><i class="fa-solid fa-file-signature"></i> Solicitudes por estado</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['solicitudesPorEstado']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalSolicitudes']}">0</span></small></section>
+    <section class="panel-form"><h2><i class="fa-solid fa-dog"></i> Mascotas por especie</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['porEspecie']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalMascotas']}">0</span></small></section>
+    <section class="panel-form"><h2><i class="fa-solid fa-heart-pulse"></i> Estado de salud</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['porSalud']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalMascotas']}">0</span></small></section>
+    <section class="panel-form"><h2><i class="fa-solid fa-list-check"></i> Tareas de voluntarios</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['tareasPorEstado']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalTareas']}">0</span></small></section>
+    <section class="panel-form"><h2><i class="fa-solid fa-users"></i> Usuarios por rol</h2>
+        <div class="barras"><div class="barra-fila" th:each="f : ${r['usuariosPorRol']}">
+            <span class="barra-etiqueta" th:text="${f['etiqueta']}">x</span>
+            <div class="barra-pista"><div class="barra-relleno insignia-fondo" th:classappend="${f['clase']}" th:style="'width:' + ${f['porcentaje']} + '%'"></div></div>
+            <strong th:text="${f['total']}">0</strong></div></div>
+        <small>Total: <span th:text="${r['totalUsuarios']}">0</span></small></section>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

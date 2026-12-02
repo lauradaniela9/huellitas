@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Solicitudes')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('solicitudes')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-file-signature"></i> Solicitudes de adopción</h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<div class="pestanas">
+    <a th:classappend="${!historial} ? 'activa'" th:href="@{/solicitudes}">Pendientes</a>
+    <a th:classappend="${historial} ? 'activa'" th:href="@{/solicitudes(vista='historial')}">Historial</a>
+</div>
+<form class="filtros" th:if="${historial}" th:action="@{/solicitudes}" method="get">
+    <input type="hidden" name="vista" value="historial">
+    <select class="form-select" name="estado" aria-label="Estado">
+        <option value="">Todos los estados</option>
+        <option th:each="e : ${estados}" th:value="${e.name()}" th:text="${e.etiqueta}" th:selected="${e == estadoElegido}">Pendiente</option>
+    </select>
+    <div class="botones"><button class="btn-huella" type="submit">Filtrar</button></div>
+</form>
+<p class="vacio" th:if="${#lists.isEmpty(solicitudes)}">No hay solicitudes para mostrar.</p>
+<div class="tarjetas-solicitud">
+    <article class="solicitud" th:each="s : ${solicitudes}">
+        <div class="solicitud-cabecera">
+            <h3><a th:href="@{/mascotas/{id}(id=${s.mascota.id})}" th:text="${s.mascota.nombre}">Mascota</a></h3>
+            <span class="insignia" th:classappend="${'estado-' + s.estado.name().toLowerCase()}" th:text="${s.estado.etiqueta}">Estado</span>
+        </div>
+        <ul class="datos">
+            <li><i class="fa-solid fa-user"></i> <span th:text="${s.adoptante.nombre}">Adoptante</span> · <span th:text="${s.adoptante.correo}">correo</span> · <span th:text="${s.adoptante.telefono}">teléfono</span></li>
+            <li><i class="fa-solid fa-house"></i> <span th:text="${s.vivienda}">Casa</span> · <span th:text="${s.otrasMascotas} ? 'Tiene otras mascotas' : 'Sin otras mascotas'">…</span></li>
+            <li><i class="fa-regular fa-calendar"></i> Enviada el <span th:text="${s.fechaTexto}">fecha</span></li>
+            <li><i class="fa-regular fa-comment"></i> <span th:text="${s.motivo}">Motivo</span></li>
+            <li th:if="${s.respuesta != null}"><i class="fa-solid fa-reply"></i> Motivo de la decisión: <span th:text="${s.respuesta}">…</span></li>
+            <li th:if="${s.resueltaPor != null}"><i class="fa-solid fa-user-check"></i> Resuelta por <span th:text="${s.resueltaPor.nombre}">Coordinador</span> el <span th:text="${s.fechaRespuestaTexto}">fecha</span></li>
+        </ul>
+        <div th:if="${s.estaPendiente()}" class="solicitud-acciones">
+            <form th:action="@{/solicitudes/{id}/aprobar(id=${s.id})}" method="post" onsubmit="return confirm('¿Aprobar esta solicitud?');">
+                <input class="form-control" type="text" name="motivo" maxlength="500" placeholder="Motivo de la aprobación (obligatorio)" required>
+                <button class="btn-huella btn-pequeno" type="submit"><i class="fa-solid fa-check"></i> Aprobar</button>
+            </form>
+            <form th:action="@{/solicitudes/{id}/rechazar(id=${s.id})}" method="post">
+                <input class="form-control" type="text" name="motivo" maxlength="500" placeholder="Motivo del rechazo (obligatorio)" required>
+                <button class="btn-huella btn-huella-suave btn-pequeno" type="submit"><i class="fa-solid fa-xmark"></i> Rechazar</button>
+            </form>
+        </div>
+        <div th:if="${s.estado.name() == 'APROBADA' and s.mascota.estado.name() == 'EN_PROCESO_ADOPCION'}">
+            <p class="aviso-revision" th:unless="${conRevision.contains(s.mascota.id)}"><i class="fa-solid fa-stethoscope"></i> Falta la revisión médica final del veterinario para poder entregarla.</p>
+            <p class="aviso-revision ok" th:if="${conRevision.contains(s.mascota.id)}"><i class="fa-solid fa-circle-check"></i> El veterinario ya registró la revisión médica final.</p>
+            <form th:action="@{/solicitudes/{id}/entregar(id=${s.id})}" method="post" onsubmit="return confirm('¿Registrar la entrega de la mascota?');">
+                <button class="btn-huella btn-pequeno" type="submit" th:disabled="${!conRevision.contains(s.mascota.id)}"><i class="fa-solid fa-house-chimney"></i> Registrar entrega</button>
+            </form>
+        </div>
+    </article>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

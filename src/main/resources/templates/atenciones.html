@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mis atenciones')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('atenciones')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-notes-medical"></i> Mis atenciones</h1></div>
+<p class="vacio" th:if="${#lists.isEmpty(registros)}">Todavía no has registrado atenciones.</p>
+<div class="table-responsive" th:unless="${#lists.isEmpty(registros)}">
+<table class="table tabla-huella align-middle">
+    <thead><tr><th>Fecha</th><th>Mascota</th><th>Tipo</th><th>Detalle</th></tr></thead>
+    <tbody><tr th:each="e : ${registros}">
+        <td th:text="${e.fechaTexto}">fecha</td>
+        <td><a th:href="@{/mascotas/{id}(id=${e.mascota.id})}" th:text="${e.mascota.nombre}">Mascota</a></td>
+        <td th:text="${e.tipo.etiqueta}">Tipo</td>
+        <td class="evento-detalle" th:text="${e.detalle}">Detalle</td>
+    </tr></tbody>
+</table></div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

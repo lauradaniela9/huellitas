@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('inicio')}"></nav>
+        <main class="tarjeta-grande">
+<div class="bienvenida">
+    <div class="bienvenida-texto">
+        <h1>¡Hola, <span th:text="${usuarioActual.nombre}">Nombre</span>!</h1>
+        <p>Estas mascotas necesitan tu valoración.</p>
+        <span class="insignia" th:classappend="${'rol-' + usuarioActual.rol.name().toLowerCase()}" th:text="${usuarioActual.rol.etiqueta}">Rol</span>
+    </div>
+    <img class="guino" th:src="@{/img/perrito-guino.png}" alt="Perrito que guiña">
+</div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<div class="estadisticas">
+<a class="estadistica" th:href="@{/pendientes}"><i class="fa-solid fa-triangle-exclamation"></i><strong th:text="${panel['sinEvaluacion']}">0</strong><span>Sin ninguna atención</span></a>
+<div class="estadistica"><i class="fa-solid fa-stethoscope"></i><strong th:text="${panel['enTratamiento']}">0</strong><span>En tratamiento</span></div>
+<a class="estadistica" th:href="@{/atenciones}"><i class="fa-solid fa-notes-medical"></i><strong th:text="${panel['atendidas']}">0</strong><span>Mascotas atendidas por ti</span></a>
+<div class="estadistica"><i class="fa-solid fa-syringe"></i><strong th:text="${panel['vacunas']}">0</strong><span>Vacunas que registraste</span></div>
+<div class="estadistica"><i class="fa-solid fa-heart"></i><strong th:text="${panel['aptas']}">0</strong><span>Aptas para adopción</span></div>
+</div>
+<div class="dos-columnas">
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-hourglass-half"></i> Pendientes: sin ninguna atención</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['sinEvaluacionLista'])}">Todas las mascotas ya tienen atención médica.</p>
+        <ul class="lista-simple">
+            <li th:each="m : ${panel['sinEvaluacionLista']}">
+                <a th:href="@{/mascotas/{id}(id=${m.id})}" th:text="${m.nombre}">Nombre</a>
+                <span class="insignia" th:classappend="${'estado-' + m.estado.name().toLowerCase()}" th:text="${m.estado.etiqueta}">Estado</span>
+            </li>
+        </ul>
+        <a class="btn-huella btn-pequeno" th:href="@{/pendientes}">Ver todas las pendientes</a>
+    </section>
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Tus últimos registros</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['recientes'])}">Todavía no has registrado atenciones.</p>
+        <ul class="lista-simple">
+            <li th:each="e : ${panel['recientes']}">
+                <span><i th:class="${e.tipo.icono}"></i> <a th:href="@{/mascotas/{id}(id=${e.mascota.id})}" th:text="${e.mascota.nombre}">Mascota</a> · <span th:text="${e.tipo.etiqueta}">Tipo</span></span>
+                <small th:text="${e.fechaTexto}">fecha</small>
+            </li>
+        </ul>
+    </section>
+</div>
+<section class="panel-form">
+    <h2><i class="fa-solid fa-clipboard-check"></i> Revisión médica final pendiente</h2>
+    <p class="vacio" th:if="${#lists.isEmpty(panel['revisionFinal'])}">No hay mascotas aprobadas esperando revisión final.</p>
+    <ul class="lista-simple">
+        <li th:each="m : ${panel['revisionFinal']}">
+            <a th:href="@{/mascotas/{id}(id=${m.id})}" th:text="${m.nombre}">Nombre</a>
+            <span class="insignia estado-en_proceso_adopcion">Adopción aprobada</span>
+        </li>
+    </ul>
+</section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

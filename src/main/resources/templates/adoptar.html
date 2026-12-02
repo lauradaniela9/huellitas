@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Adoptar')}"></head>
+<body>
+
+<!-- Sin sesión: diseño público (barra del inicio) -->
+<th:block th:if="${usuarioActual == null}">
+    <div class="pagina-publica">
+        <header th:replace="~{fragmentos :: barra-publica('adoptar')}"></header>
+        <main class="contenedor-publico" th:insert="~{catalogo-fragmentos :: lista}"></main>
+    </div>
+    <footer th:replace="~{fragmentos :: pie-publico}"></footer>
+</th:block>
+
+<!-- Con sesión: diseño de la aplicación -->
+<div class="app" th:if="${usuarioActual != null}">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('adoptar')}"></nav>
+        <main class="tarjeta-grande" th:insert="~{catalogo-fragmentos :: lista}"></main>
+    </div>
+</div>
+</body>
+</html>

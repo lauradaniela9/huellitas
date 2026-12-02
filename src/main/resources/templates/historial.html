@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Historial')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('historial')}"></nav>
+        <main class="tarjeta-grande">
+            <div class="titulo-pagina">
+                <h1><i class="fa-solid fa-clock-rotate-left"></i>
+                    <span th:if="${mascotaElegida == null and !usuarioActual.esAdoptante()}">Historial de los últimos 7 días</span>
+                    <span th:if="${usuarioActual.esAdoptante()}">Mi historial</span>
+                    <span th:if="${mascotaElegida != null}" th:text="${'Historial de ' + mascotaElegida.nombre}">Historial de Rocky</span></h1>
+            </div>
+            <div class="chips-mascotas" th:unless="${usuarioActual.esAdoptante()}">
+                <a class="chip-mascota" th:classappend="${mascotaElegida == null} ? 'activa'" th:href="@{/historial}"><i class="fa-solid fa-clock-rotate-left"></i> Todas · 7 días</a>
+                <a class="chip-mascota" th:each="x : ${mascotas}" th:classappend="${mascotaElegida != null and mascotaElegida.id == x.id} ? 'activa'"
+                   th:href="@{/historial(mascotaId=${x.id})}"><i class="fa-solid fa-paw"></i> <span th:text="${x.nombre}">Mascota</span></a>
+            </div>
+            <p class="nota-historial" th:if="${usuarioActual.esAdoptante()}">Aquí ves tus solicitudes de adopción y las respuestas del refugio.</p>
+            <p class="nota-historial" th:if="${mascotaElegida == null and !usuarioActual.esAdoptante()}">Aquí aparece todo lo que ha pasado en el refugio durante la última semana. Lo más antiguo deja de mostrarse solo, pero queda guardado en la ficha de cada mascota. Elige una mascota para ver su historial completo.</p>
+            <p class="nota-historial" th:if="${mascotaElegida != null and !usuarioActual.esAdoptante()}">Historial completo de esta mascota, del más reciente al más antiguo.</p>
+            <p class="sin-resultados" th:if="${#lists.isEmpty(movimientos)}"><i class="fa-solid fa-paw"></i> No hay movimientos para mostrar</p>
+            <ol class="linea-tiempo" th:unless="${#lists.isEmpty(movimientos)}">
+                <li class="evento" th:each="mv : ${movimientos}">
+                    <span class="evento-icono"><i th:class="${mv['icono']}"></i></span>
+                    <div class="evento-cuerpo">
+                        <div class="evento-titulo">
+                            <strong>
+                                <a th:if="${usuarioActual.esPersonal()}" th:href="@{/mascotas/{id}(id=${mv['mascotaId']})}" th:text="${mv['nombre']}">Mascota</a>
+                                <span th:unless="${usuarioActual.esPersonal()}" th:text="${mv['nombre']}">Mascota</span>
+                                · <span th:text="${mv['titulo']}">Tipo</span>
+                            </strong>
+                            <span class="evento-fecha" th:text="${mv['fecha']}">fecha</span>
+                        </div>
+                        <p class="evento-detalle" th:text="${mv['detalle']}">Detalle</p>
+                        <small class="evento-autor" th:if="${usuarioActual.esPersonal()}">Registró <span th:text="${mv['autor']}">Persona</span></small>
+                    </div>
+                </li>
+            </ol>
+        </main>
+    </div>
+</div>
+</body>
+</html>

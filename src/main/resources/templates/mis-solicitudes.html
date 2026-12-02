@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mis solicitudes')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('mis-solicitudes')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-file-signature"></i> Mis solicitudes</h1>
+    <a class="btn-huella btn-pequeno" th:href="@{/adoptar}">Ver mascotas disponibles</a></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<p class="vacio" th:if="${#lists.isEmpty(solicitudes)}">Todavía no has enviado solicitudes.</p>
+<div class="tarjetas-solicitud">
+    <article class="solicitud" th:each="s : ${solicitudes}">
+        <div class="solicitud-cabecera">
+            <h3 th:text="${s.mascota.nombre}">Mascota</h3>
+            <span class="insignia" th:classappend="${'estado-' + s.estado.name().toLowerCase()}" th:text="${s.estado.etiqueta}">Estado</span>
+        </div>
+        <ul class="datos">
+            <li><i class="fa-regular fa-calendar"></i> Enviada el <span th:text="${s.fechaTexto}">fecha</span></li>
+            <li><i class="fa-regular fa-comment"></i> <span th:text="${s.motivo}">Motivo</span></li>
+            <li th:if="${s.respuesta != null}"><i class="fa-solid fa-reply"></i> Respuesta del refugio: <span th:text="${s.respuesta}">…</span></li>
+            <li th:if="${s.estado.name() == 'APROBADA'}"><i class="fa-solid fa-heart"></i> Estado de la mascota: <span th:text="${s.mascota.estado.etiqueta}">En proceso de adopción</span></li>
+        </ul>
+        <form th:if="${s.estaPendiente()}" th:action="@{/mis-solicitudes/{id}/cancelar(id=${s.id})}" method="post" onsubmit="return confirm('¿Cancelar esta solicitud?');">
+            <button class="btn-huella btn-huella-suave btn-pequeno" type="submit"><i class="fa-solid fa-xmark"></i> Cancelar solicitud</button>
+        </form>
+    </article>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

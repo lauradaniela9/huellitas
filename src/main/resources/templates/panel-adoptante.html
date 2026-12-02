@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('inicio')}"></nav>
+        <main class="tarjeta-grande">
+<div class="bienvenida">
+    <div class="bienvenida-texto">
+        <h1>¡Hola, <span th:text="${usuarioActual.nombre}">Nombre</span>!</h1>
+        <p>Encuentra a tu nuevo mejor amigo.</p>
+        <span class="insignia rol-adoptante" th:text="${usuarioActual.rol.etiqueta}">Adoptante</span>
+    </div>
+    <img class="guino" th:src="@{/img/perrito-guino.png}" alt="Perrito que guiña">
+</div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<div class="estadisticas">
+    <a class="estadistica" th:href="@{/adoptar}"><i class="fa-solid fa-heart"></i><strong th:text="${panel['disponibles']}">0</strong><span>Mascotas disponibles</span></a>
+    <a class="estadistica" th:href="@{/mis-solicitudes}"><i class="fa-solid fa-hourglass-half"></i><strong th:text="${panel['pendientes']}">0</strong><span>Solicitudes pendientes</span></a>
+    <div class="estadistica"><i class="fa-solid fa-circle-check"></i><strong th:text="${panel['aprobadas']}">0</strong><span>Solicitudes aprobadas</span></div>
+    <div class="estadistica"><i class="fa-solid fa-circle-xmark"></i><strong th:text="${panel['rechazadas']}">0</strong><span>Solicitudes rechazadas</span></div>
+</div>
+<div class="dos-columnas">
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-paw"></i> Mascotas que buscan hogar</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['destacadas'])}">Por ahora no hay mascotas disponibles.</p>
+        <ul class="lista-simple">
+            <li th:each="m : ${panel['destacadas']}"><a th:href="@{/adoptar/{id}(id=${m.id})}" th:text="${m.nombre}">Nombre</a><small th:text="${m.especie + ' · ' + m.edadTexto}">Perro</small></li>
+        </ul>
+        <a class="btn-huella btn-pequeno" th:href="@{/adoptar}">Ver todas</a>
+    </section>
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-file-signature"></i> Tus solicitudes recientes</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['ultimas'])}">Aún no has enviado solicitudes.</p>
+        <ul class="lista-simple">
+            <li th:each="s : ${panel['ultimas']}"><span><strong th:text="${s.mascota.nombre}">Mascota</strong> <small th:text="${s.fechaTexto}">fecha</small></span>
+                <span class="insignia" th:classappend="${'estado-' + s.estado.name().toLowerCase()}" th:text="${s.estado.etiqueta}">Estado</span></li>
+        </ul>
+        <a class="btn-huella btn-pequeno" th:href="@{/mis-solicitudes}">Ver mis solicitudes</a>
+    </section>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

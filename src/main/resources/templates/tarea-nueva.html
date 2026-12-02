@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Asignar tarea')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('tareas')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-list-check"></i> Asignar tarea</h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form th:action="@{/tareas/nueva}" method="post" class="form-ancho">
+    <div class="campo"><i class="icono fa-solid fa-pen"></i><input class="form-control" type="text" name="titulo" th:value="${titulo}" placeholder="Título de la tarea" maxlength="100" required></div>
+    <div class="campo-texto"><label for="descripcion">Descripción (opcional)</label><textarea class="form-control" id="descripcion" name="descripcion" rows="2" maxlength="500" th:text="${descripcion}"></textarea></div>
+    <div class="fila-campos">
+        <div class="campo"><span class="etiqueta-campo">Tipo:</span>
+            <select class="form-select con-etiqueta" name="tipo" required>
+                <option value="" disabled th:selected="${tipoElegido == null}">Elige</option>
+                <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}" th:selected="${t == tipoElegido}">Paseo</option>
+            </select></div>
+        <div class="campo"><span class="etiqueta-campo">Voluntario:</span>
+            <select class="form-select con-etiqueta-larga" name="voluntarioId" required>
+                <option value="" disabled th:selected="${voluntarioElegido == null}">Elige</option>
+                <option th:each="v : ${voluntarios}" th:value="${v.id}" th:text="${v.nombre}" th:selected="${v.id == voluntarioElegido}">Voluntario</option>
+            </select></div>
+    </div>
+    <p class="vacio" th:if="${#lists.isEmpty(voluntarios)}">No hay voluntarios activos. Crea uno en Usuarios.</p>
+    <div class="fila-campos">
+        <div class="campo"><span class="etiqueta-campo">Mascota:</span>
+            <select class="form-select con-etiqueta-larga" name="mascotaId">
+                <option value="">Ninguna (tarea general)</option>
+                <option th:each="m : ${mascotas}" th:value="${m.id}" th:text="${m.nombre}" th:selected="${m.id == mascotaElegida}">Mascota</option>
+            </select></div>
+        <div class="campo"><span class="etiqueta-campo">Límite:</span>
+            <input class="form-control con-etiqueta-larga" type="date" name="fechaLimite" th:value="${fechaLimite}" th:min="${hoy}"></div>
+    </div>
+    <div class="botones"><button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Asignar</button>
+        <a class="btn-huella btn-huella-suave" th:href="@{/tareas}">Cancelar</a></div>
+</form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

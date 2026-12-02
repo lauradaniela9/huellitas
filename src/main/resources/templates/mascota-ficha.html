@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Ficha de la mascota')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('mascotas')}"></nav>
+        <main class="tarjeta-grande">
+<div th:replace="~{fragmentos :: alertas}"></div>
+
+<!-- Foto grande + datos de la mascota -->
+<section class="ficha-nueva">
+    <div class="ficha-foto-grande">
+        <img th:if="${m.tieneFoto()}" th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+        <div class="foto-defecto" th:unless="${m.tieneFoto()}"><i class="fa-solid fa-paw"></i></div>
+        <span class="insignia-camara"><i class="fa-solid fa-camera"></i></span>
+    </div>
+    <div class="ficha-info">
+        <h1 class="ficha-nombre"><i class="fa-solid fa-paw"></i> <span th:text="${m.nombre}">Nombre</span> <i class="fa-regular fa-heart ficha-corazon"></i></h1>
+        <div class="chips">
+            <span class="chip chip-estado" th:classappend="${'estado-' + m.estado.name().toLowerCase()}"><i class="fa-solid fa-heart"></i> <span th:text="${m.estado.etiqueta}">Estado</span></span>
+            <span class="chip" th:classappend="${'salud-' + m.estadoSalud.name().toLowerCase()}"><i class="fa-solid fa-heart-pulse"></i> <span th:text="${'Salud: ' + m.estadoSalud.etiqueta}">Salud</span></span>
+            <span class="chip" th:if="${revisionFinal}"><i class="fa-solid fa-clipboard-check"></i> Revisión final registrada</span>
+        </div>
+        <div class="chips">
+            <span class="chip"><i class="fa-solid fa-paw"></i> <span th:text="${m.especie}">Perro</span><span th:if="${m.sexo != null}"> · <span th:text="${m.sexo}">Macho</span></span></span>
+            <span class="chip"><i class="fa-solid fa-calendar-days"></i> <span th:text="${m.edadTexto}">edad</span></span>
+            <span class="chip" th:if="${m.tamano != null}"><i class="fa-solid fa-ruler"></i> <span th:text="${m.tamano}">Mediano</span></span>
+        </div>
+        <div class="chips">
+            <span class="chip"><i class="fa-solid fa-location-dot"></i> <span th:text="${m.lugarRescate}">Lugar</span></span>
+            <span class="chip"><i class="fa-solid fa-calendar-days"></i> Ingreso: <span th:text="${m.fechaIngresoTexto}">01/01/2026</span></span>
+            <span class="chip"><i class="fa-solid fa-user"></i> Registrada por <span th:text="${m.registradaPor.nombre}">Persona</span></span>
+        </div>
+        <p class="aviso-bloqueo" th:if="${m.estaBloqueada()}"><i class="fa-solid fa-lock"></i> Esta mascota ya fue adoptada: su ficha no se puede modificar.</p>
+    </div>
+</section>
+
+<!-- Descripción, condición inicial y observaciones -->
+<section class="bloque-textos">
+    <div class="tarjeta-rosa">
+        <h2><i class="fa-solid fa-file-lines"></i> Descripción</h2>
+        <p th:text="${m.descripcion != null} ? ${m.descripcion} : 'Todavía no hay descripción para esta mascota.'">Descripción</p>
+    </div>
+    <div class="textos-dos">
+        <div class="tarjeta-rosa">
+            <h2><i class="fa-solid fa-notes-medical"></i> Condición inicial</h2>
+            <p th:text="${m.condicionInicial != null} ? ${m.condicionInicial} : 'Sin registrar.'">Condición</p>
+        </div>
+        <div class="tarjeta-rosa">
+            <h2><i class="fa-regular fa-comment-dots"></i> Observaciones del rescate</h2>
+            <p th:text="${m.observacionesRescate != null} ? ${m.observacionesRescate} : 'Sin registrar.'">Observaciones</p>
+        </div>
+    </div>
+</section>
+
+<!-- Fotos del rescate -->
+<section class="tarjeta-rosa bloque-fotos">
+    <h2><i class="fa-solid fa-camera"></i> Fotos del Rescate</h2>
+    <div class="fotos-fila">
+        <div class="foto-item" th:if="${m.tieneFoto()}">
+            <img th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+            <form class="foto-borrar" th:if="${usuarioActual.esCoordinador() and !m.estaBloqueada()}" th:action="@{/mascotas/{id}/foto/eliminar(id=${m.id})}" method="post" onsubmit="return confirm('¿Borrar la foto principal?');">
+                <button type="submit" title="Borrar foto principal"><i class="fa-solid fa-trash"></i></button></form>
+            <a class="foto-cambiar" th:if="${usuarioActual.esCoordinador() and !m.estaBloqueada()}" th:href="@{/mascotas/{id}/editar(id=${m.id})}" title="Cambiar foto principal"><i class="fa-solid fa-pen"></i></a>
+        </div>
+        <div class="foto-item" th:each="fid : ${galeria}">
+            <img loading="lazy" th:src="@{/mascotas/{id}/fotos/{f}(id=${m.id},f=${fid},v=${fid})}" th:alt="${'Otra foto de ' + m.nombre}">
+            <form class="foto-borrar" th:if="${usuarioActual.esCoordinador() and !m.estaBloqueada()}" th:action="@{/mascotas/{id}/fotos/{f}/eliminar(id=${m.id},f=${fid})}" method="post" onsubmit="return confirm('¿Borrar esta foto?');">
+                <button type="submit" title="Borrar foto"><i class="fa-solid fa-trash"></i></button></form>
+        </div>
+        <form class="foto-agregar" th:if="${usuarioActual.puedeEditarFicha(m) and !m.estaBloqueada() and #lists.size(galeria) < 4}"
+              th:action="@{/mascotas/{id}/fotos(id=${m.id})}" method="post" enctype="multipart/form-data">
+            <label>
+                <span class="mas"><i class="fa-solid fa-plus"></i></span>
+                <span>Agregar<br>foto</span>
+                <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" required onchange="this.form.submit()">
+            </label>
+        </form>
+    </div>
+    <small th:if="${usuarioActual.puedeEditarFicha(m) and !m.estaBloqueada()}">JPG, PNG o WebP, hasta 2 MB. Máximo 4 fotos extra.</small>
+</section>
+
+<!-- Historial y acciones -->
+<section class="ficha-acciones">
+    <div class="tarjeta-rosa acciones">
+        <h2><i class="fa-solid fa-heart"></i> Acciones</h2>
+        <a class="btn-huella btn-bloque" th:if="${usuarioActual.puedeEditarFicha(m) and !m.estaBloqueada()}" th:href="@{/mascotas/{id}/editar(id=${m.id})}"><i class="fa-solid fa-pen"></i> Editar ficha</a>
+        <!-- HU-09: cambio de estado (Veterinario o Coordinador), solo al siguiente paso del flujo -->
+        <form th:if="${!m.estaBloqueada() and usuarioActual.puedeCambiarEstado() and m.estado.siguiente() != null}"
+              th:action="@{/mascotas/{id}/estado(id=${m.id})}" method="post">
+            <input type="hidden" name="nuevo" th:value="${m.estado.siguiente().name()}">
+            <button class="btn-huella btn-bloque" type="submit"><i class="fa-solid fa-arrows-rotate"></i>
+                Pasar a <span th:text="${m.estado.siguiente().etiqueta}">siguiente estado</span></button>
+        </form>
+        <a class="btn-huella btn-huella-suave btn-bloque" th:href="@{/historial(mascotaId=${m.id})}"><i class="fa-regular fa-clock"></i> Ver historial</a>
+        <a class="btn-huella btn-huella-suave btn-bloque" th:href="@{/mascotas}"><i class="fa-solid fa-paw"></i> Ver todas las mascotas</a>
+    </div>
+</section>
+
+<!-- Veterinario: registros médicos -->
+<section class="formularios-ficha" th:if="${!m.estaBloqueada() and usuarioActual.esVeterinario()}">
+    <div class="panel-form">
+        <h2><i class="fa-solid fa-stethoscope"></i> Evaluación médica</h2>
+        <form th:action="@{/mascotas/{id}/evaluaciones(id=${m.id})}" method="post">
+            <div class="campo-texto"><label for="diagnostico">Diagnóstico</label><textarea class="form-control" id="diagnostico" name="diagnostico" rows="2" maxlength="500" required></textarea></div>
+            <div class="campo-texto"><label for="tratamiento">Tratamiento</label><textarea class="form-control" id="tratamiento" name="tratamiento" rows="2" maxlength="500" required></textarea></div>
+            <div class="campo-texto"><label for="observaciones">Observaciones (opcional)</label><textarea class="form-control" id="observaciones" name="observaciones" rows="2" maxlength="500"></textarea></div>
+            <div class="campo"><span class="etiqueta-campo">Atención:</span><input class="form-control con-etiqueta-larga" type="date" name="fechaAtencion" th:value="${hoy}" th:max="${hoy}" required></div>
+            <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar evaluación</button>
+        </form>
+    </div>
+    <div class="panel-form">
+        <h2><i class="fa-solid fa-syringe"></i> Vacuna</h2>
+        <form th:action="@{/mascotas/{id}/vacunas(id=${m.id})}" method="post">
+            <div class="campo"><i class="icono fa-solid fa-syringe"></i><input class="form-control" type="text" name="nombre" placeholder="Nombre de la vacuna" maxlength="100" required></div>
+            <div class="campo"><span class="etiqueta-campo">Fecha:</span><input class="form-control con-etiqueta-larga" type="date" name="fecha" th:max="${hoy}" required></div>
+            <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar vacuna</button>
+        </form>
+    </div>
+    <div class="panel-form">
+        <h2><i class="fa-solid fa-heart-pulse"></i> Estado de salud</h2>
+        <form th:action="@{/mascotas/{id}/salud(id=${m.id})}" method="post">
+            <div class="campo"><span class="etiqueta-campo">Salud:</span>
+                <select class="form-select con-etiqueta-larga" name="nuevo" required>
+                    <option value="" disabled selected>Elige una opción</option>
+                    <option th:each="s : ${saludes}" th:value="${s.name()}" th:text="${s.etiqueta}">Saludable</option>
+                </select></div>
+            <div class="campo"><i class="icono fa-regular fa-comment"></i><input class="form-control" type="text" name="nota" placeholder="Nota (opcional)" maxlength="300"></div>
+            <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Actualizar salud</button>
+        </form>
+    </div>
+    <div class="panel-form" th:if="${m.estado.name() == 'APTA' or m.estado.name() == 'EN_PROCESO_ADOPCION'}">
+        <h2><i class="fa-solid fa-clipboard-check"></i> Revisión médica final</h2>
+        <p class="nota-historial">Se necesita antes de entregar la mascota en adopción.</p>
+        <form th:action="@{/mascotas/{id}/revision-final(id=${m.id})}" method="post">
+            <div class="campo-texto"><label for="obsFinal">Resultado de la revisión</label><textarea class="form-control" id="obsFinal" name="observaciones" rows="2" maxlength="500" required></textarea></div>
+            <div class="campo"><span class="etiqueta-campo">Fecha:</span><input class="form-control con-etiqueta-larga" type="date" name="fechaAtencion" th:value="${hoy}" th:max="${hoy}" required></div>
+            <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar revisión final</button>
+        </form>
+    </div>
+</section>
+
+<!-- Voluntario: cuidado -->
+<section class="formularios-ficha" th:if="${!m.estaBloqueada() and usuarioActual.esVoluntario()}">
+    <div class="panel-form">
+        <h2><i class="fa-solid fa-bowl-food"></i> Registrar cuidado</h2>
+        <form th:action="@{/mascotas/{id}/cuidados(id=${m.id})}" method="post">
+            <div class="campo"><span class="etiqueta-campo">Cuidado:</span>
+                <select class="form-select con-etiqueta-larga" name="tipo" required>
+                    <option value="" disabled selected>Elige una opción</option>
+                    <option th:each="c : ${cuidados}" th:value="${c}" th:text="${c}">Paseo</option>
+                </select></div>
+            <div class="campo"><i class="icono fa-regular fa-comment"></i><input class="form-control" type="text" name="nota" placeholder="Nota (opcional)" maxlength="300"></div>
+            <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar cuidado</button>
+        </form>
+    </div>
+</section>
+
+
+        </main>
+    </div>
+</div>
+</body>
+</html>

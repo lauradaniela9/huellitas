@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuarios')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('usuarios')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-users"></i> Usuarios</h1>
+    <a class="btn-huella" th:href="@{/usuarios/nuevo}"><i class="fa-solid fa-plus"></i> Agregar usuario</a></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form class="filtros" th:action="@{/usuarios}" method="get">
+    <input class="form-control" type="text" name="texto" th:value="${texto}" placeholder="Buscar por nombre o correo">
+    <select class="form-select" name="rol" aria-label="Rol">
+        <option value="">Todos los roles</option>
+        <option th:each="r : ${roles}" th:value="${r.name()}" th:text="${r.etiqueta}" th:selected="${r == rolElegido}">Rol</option>
+    </select>
+    <div class="botones"><button class="btn-huella" type="submit">Buscar</button><a class="btn-huella btn-huella-suave" th:href="@{/usuarios}">Limpiar</a></div>
+</form>
+<div class="table-responsive">
+<table class="table tabla-huella align-middle">
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+    <tbody><tr th:each="u : ${usuarios}">
+        <td th:text="${u.nombre}">Nombre</td>
+        <td th:text="${u.correo}">correo</td>
+        <td><span class="insignia" th:classappend="${'rol-' + u.rol.name().toLowerCase()}" th:text="${u.rol.etiqueta}">Rol</span></td>
+        <td><span class="insignia" th:classappend="${u.activo} ? 'estado-activo' : 'estado-inactivo'" th:text="${u.activo} ? 'Activo' : 'Desactivado'">Activo</span></td>
+        <td class="text-end acciones-fila">
+            <a class="btn-huella btn-huella-suave btn-pequeno" th:href="@{/usuarios/{id}/editar(id=${u.id})}"><i class="fa-solid fa-pen"></i> Editar</a>
+            <th:block th:if="${u.id != usuarioActual.id}">
+                <form th:if="${u.activo}" th:action="@{/usuarios/desactivar/{id}(id=${u.id})}" method="post" onsubmit="return confirm('¿Desactivar esta cuenta?');">
+                    <button class="btn-huella btn-huella-suave btn-pequeno" type="submit"><i class="fa-solid fa-user-slash"></i> Desactivar</button></form>
+                <form th:unless="${u.activo}" th:action="@{/usuarios/activar/{id}(id=${u.id})}" method="post">
+                    <button class="btn-huella btn-huella-suave btn-pequeno" type="submit"><i class="fa-solid fa-user-check"></i> Activar</button></form>
+                <form th:action="@{/usuarios/eliminar/{id}(id=${u.id})}" method="post" onsubmit="return confirm('¿Eliminar este usuario? Solo se puede si no tiene registros.');">
+                    <button class="btn-huella btn-huella-suave btn-pequeno" type="submit"><i class="fa-solid fa-trash"></i></button></form>
+            </th:block>
+        </td>
+    </tr></tbody>
+</table></div>
+<p class="vacio" th:if="${#lists.isEmpty(usuarios)}">No se encontraron usuarios.</p>
+        </main>
+    </div>
+</div>
+</body>
+</html>

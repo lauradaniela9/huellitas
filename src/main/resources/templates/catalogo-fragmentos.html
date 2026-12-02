@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Lista de mascotas disponibles con filtros -->
+<th:block th:fragment="lista">
+    <div class="titulo-pagina"><h1><i class="fa-solid fa-heart"></i> Mascotas disponibles</h1></div>
+    <div th:replace="~{fragmentos :: alertas}"></div>
+    <form class="filtros" th:action="@{/adoptar}" method="get">
+        <select class="form-select" name="especie" aria-label="Especie">
+            <option value="">Todas las especies</option>
+            <option th:each="e : ${especies}" th:value="${e}" th:text="${e}" th:selected="${e == especieElegida}">Perro</option>
+        </select>
+        <select class="form-select" name="edad" aria-label="Edad">
+            <option value="">Cualquier edad</option>
+            <option th:each="e : ${edades}" th:value="${e}" th:text="${e}" th:selected="${e == edadElegida}">Cachorro</option>
+        </select>
+        <select class="form-select" name="tamano" aria-label="Tamaño">
+            <option value="">Cualquier tamaño</option>
+            <option th:each="e : ${tamanos}" th:value="${e}" th:text="${e}" th:selected="${e == tamanoElegido}">Pequeño</option>
+        </select>
+        <select class="form-select" name="sexo" aria-label="Sexo">
+            <option value="">Macho o hembra</option>
+            <option th:each="e : ${sexos}" th:value="${e}" th:text="${e}" th:selected="${e == sexoElegido}">Macho</option>
+        </select>
+        <div class="botones">
+            <button class="btn-huella" type="submit">Filtrar</button>
+            <a class="btn-huella btn-huella-suave" th:href="@{/adoptar}">Limpiar</a>
+        </div>
+    </form>
+    <p class="sin-resultados" th:if="${#lists.isEmpty(mascotas)}"><i class="fa-solid fa-paw"></i> No hay mascotas disponibles con esos filtros</p>
+    <div class="rejilla-mascotas">
+        <article class="tarjeta-mascota" th:each="m : ${mascotas}">
+            <div class="tm-foto">
+                <img th:if="${m.tieneFoto()}" loading="lazy" th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+                <div class="foto-defecto" th:unless="${m.tieneFoto()}"><i class="fa-solid fa-paw"></i></div>
+                <span class="tm-corazon"><i class="fa-solid fa-heart"></i></span>
+            </div>
+            <div class="tm-titulo"><span class="tm-nombre"><i class="fa-solid fa-paw"></i> <span th:text="${m.nombre}">Nombre</span></span></div>
+            <div class="tm-dato"><span class="tm-icono"><i class="fa-solid fa-dog"></i></span> <span><span th:text="${m.especie}">Perro</span><span th:if="${m.sexo != null}"> · <span th:text="${m.sexo}">Macho</span></span> · <span th:text="${m.edadTexto}">edad</span></span></div>
+            <div class="tm-dato" th:if="${m.tamano != null}"><span class="tm-icono"><i class="fa-solid fa-ruler"></i></span> <span>Tamaño <span th:text="${m.tamano}">Mediano</span></span></div>
+            <div class="tm-botones"><a class="tm-ver" th:href="@{/adoptar/{id}(id=${m.id})}"><i class="fa-solid fa-heart"></i> Ver ficha</a></div>
+        </article>
+    </div>
+</th:block>
+
+<!-- Ficha de una mascota disponible + solicitud (solo Adoptante) -->
+<th:block th:fragment="detalle">
+    <div class="titulo-pagina">
+        <h1><i class="fa-solid fa-paw"></i> <span th:text="${m.nombre}">Nombre</span></h1>
+        <a class="btn-huella btn-huella-suave btn-pequeno" th:href="@{/adoptar}"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+    </div>
+    <div th:replace="~{fragmentos :: alertas}"></div>
+    <section class="ficha-nueva">
+        <div class="ficha-foto-grande">
+            <img th:if="${m.tieneFoto()}" th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+            <div class="foto-defecto" th:unless="${m.tieneFoto()}"><i class="fa-solid fa-paw"></i></div>
+        </div>
+        <div class="ficha-info">
+            <div class="chips">
+                <span class="chip"><i class="fa-solid fa-paw"></i> <span th:text="${m.especie}">Perro</span><span th:if="${m.sexo != null}"> · <span th:text="${m.sexo}">Macho</span></span></span>
+                <span class="chip"><i class="fa-solid fa-calendar-days"></i> <span th:text="${m.edadTexto}">edad</span></span>
+                <span class="chip" th:if="${m.tamano != null}"><i class="fa-solid fa-ruler"></i> <span th:text="${m.tamano}">Mediano</span></span>
+                <span class="chip"><i class="fa-solid fa-heart-pulse"></i> <span th:text="${'Salud: ' + m.estadoSalud.etiqueta}">Salud</span></span>
+            </div>
+            <div class="tarjeta-rosa">
+                <h2><i class="fa-solid fa-file-lines"></i> Sobre <span th:text="${m.nombre}">ella</span></h2>
+                <p th:text="${m.descripcion != null} ? ${m.descripcion} : 'Pronto tendremos más información sobre su personalidad.'">Descripción</p>
+            </div>
+            <div class="tarjeta-rosa" th:unless="${#lists.isEmpty(vacunas)}">
+                <h2><i class="fa-solid fa-syringe"></i> Vacunas aplicadas</h2>
+                <ul class="lista-simple"><li th:each="v : ${vacunas}"><span th:text="${v.detalle}">Vacuna</span></li></ul>
+            </div>
+        </div>
+    </section>
+    <section class="tarjeta-rosa bloque-fotos" th:unless="${#lists.isEmpty(galeria)}">
+        <h2><i class="fa-solid fa-camera"></i> Más fotos</h2>
+        <div class="fotos-fila">
+            <div class="foto-item" th:each="fid : ${galeria}"><img loading="lazy" th:src="@{/mascotas/{id}/fotos/{f}(id=${m.id},f=${fid},v=${fid})}" th:alt="${'Otra foto de ' + m.nombre}"></div>
+        </div>
+    </section>
+
+    <section class="tarjeta-rosa" th:if="${usuarioActual != null and usuarioActual.esAdoptante()}">
+        <h2><i class="fa-solid fa-file-signature"></i> Solicitar adopción</h2>
+        <p th:if="${yaSolicito}">Ya tienes una solicitud pendiente para esta mascota. Sigue su estado en <a th:href="@{/mis-solicitudes}">Mis solicitudes</a>.</p>
+        <form th:unless="${yaSolicito}" th:action="@{/adoptar/{id}/solicitar(id=${m.id})}" method="post" class="f-grid f-form-solicitud">
+            <div class="f-campo f-ancho"><label for="motivo">¿Por qué quieres adoptarla? *</label>
+                <textarea class="form-control" id="motivo" name="motivo" rows="3" minlength="20" maxlength="1000" required th:text="${motivo}"></textarea></div>
+            <div class="f-campo"><label for="vivienda">Tipo de vivienda *</label>
+                <select class="form-select" id="vivienda" name="vivienda" required>
+                    <option value="" disabled selected>Elige una opción</option>
+                    <option th:each="v : ${viviendas}" th:value="${v}" th:text="${v}">Casa</option>
+                </select></div>
+            <div class="f-campo"><label>&nbsp;</label>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="otras" name="otrasMascotas" value="true">
+                    <label class="form-check-label" for="otras">Tengo otras mascotas en casa</label></div></div>
+            <div class="f-campo f-ancho"><button class="btn-huella" type="submit"><i class="fa-solid fa-paw"></i> Enviar solicitud</button></div>
+        </form>
+    </section>
+    <section class="tarjeta-rosa" th:if="${usuarioActual == null}">
+        <h2><i class="fa-solid fa-heart"></i> ¿Quieres adoptarla?</h2>
+        <p>Inicia sesión con tu cuenta de adoptante para enviar tu solicitud.</p>
+        <a class="btn-huella" th:href="@{/login}">Iniciar sesión</a>
+    </section>
+</th:block>
+</body>
+</html>

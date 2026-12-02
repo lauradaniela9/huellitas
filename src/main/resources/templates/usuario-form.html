@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Usuario')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('usuarios')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-user"></i> <span th:text="${usuarioEditado == null} ? 'Agregar usuario' : 'Editar usuario'">Usuario</span></h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form autocomplete="off" th:action="${usuarioEditado == null} ? @{/usuarios/nuevo} : @{/usuarios/{id}/editar(id=${usuarioEditado.id})}" method="post" class="form-ancho">
+    <div class="campo"><i class="icono fa-regular fa-user"></i><input class="form-control" type="text" name="nombre" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${nombre}" placeholder="Nombre completo" maxlength="100" required></div>
+    <div class="campo"><i class="icono fa-regular fa-envelope"></i><input class="form-control" type="email" name="correo" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${correo}" placeholder="Correo electrónico" required></div>
+    <div class="campo"><i class="icono fa-solid fa-phone"></i><input class="form-control" type="tel" name="telefono" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${telefono}" placeholder="Teléfono (opcional)" maxlength="20"></div>
+    <div class="campo"><i class="icono fa-solid fa-lock"></i>
+        <input class="form-control" type="password" name="contrasena" autocomplete="new-password" readonly onfocus="this.removeAttribute(\'readonly\')" minlength="8"
+               th:placeholder="${usuarioEditado == null} ? 'Contraseña (mínimo 8 caracteres)' : 'Nueva contraseña (déjala vacía para no cambiarla)'"
+               th:required="${usuarioEditado == null}"></div>
+    <div class="campo"><span class="etiqueta-campo">Rol:</span>
+        <select class="form-select con-etiqueta" name="rol" required>
+            <option th:each="r : ${roles}" th:value="${r.name()}" th:text="${r.etiqueta}" th:selected="${r == rolActual}">Rol</option>
+        </select></div>
+    <div class="botones"><button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar</button>
+        <a class="btn-huella btn-huella-suave" th:href="@{/usuarios}">Cancelar</a></div>
+</form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mi perfil')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('perfil')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-user-gear"></i> Mi perfil</h1>
+    <span class="insignia" th:classappend="${'rol-' + usuarioActual.rol.name().toLowerCase()}" th:text="${usuarioActual.rol.etiqueta}">Rol</span></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form th:action="@{/perfil}" method="post" class="form-ancho">
+    <div class="campo"><i class="icono fa-regular fa-user"></i><input class="form-control" type="text" name="nombre" th:value="${nombre}" placeholder="Nombre completo" maxlength="100" required></div>
+    <div class="campo"><i class="icono fa-regular fa-envelope"></i><input class="form-control" type="email" name="correo" th:value="${correo}" placeholder="Correo electrónico" required></div>
+    <div class="campo"><i class="icono fa-solid fa-phone"></i><input class="form-control" type="tel" name="telefono" th:value="${telefono}" placeholder="Teléfono" maxlength="20" th:required="${usuarioActual.esAdoptante()}"></div>
+    <h2 class="mt-4">Cambiar contraseña (opcional)</h2>
+    <div class="campo"><i class="icono fa-solid fa-lock"></i><input class="form-control" type="password" name="contrasenaActual" placeholder="Contraseña actual"></div>
+    <div class="campo"><i class="icono fa-solid fa-lock"></i><input class="form-control" type="password" name="nuevaContrasena" placeholder="Nueva contraseña (mínimo 8 caracteres)" minlength="8"></div>
+    <div class="campo"><i class="icono fa-solid fa-lock"></i><input class="form-control" type="password" name="confirmar" placeholder="Confirmar nueva contraseña"></div>
+    <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar cambios</button>
+</form>
+        </main>
+    </div>
+</div>
+</body>
+</html>

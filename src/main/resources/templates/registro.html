@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- HU-02 / RF-03: el Adoptante se registra solo -->
+<head th:replace="~{fragmentos :: cabeza('Crear cuenta')}"></head>
+<body class="fondo-plano pagina-centro">
+<div th:replace="~{fragmentos :: adornos-lados}"></div>
+<main class="auth-panel auth-registro">
+
+    <section class="auth-imagen">
+        <img th:src="@{/img/ilustracion-registro.jpg}" alt="Cachorro feliz: Únete a nuestra familia">
+    </section>
+
+    <section class="auth-formulario">
+        <div class="tarjeta-form">
+            <a class="volver" th:href="@{/}"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+            <img class="logo-tarjeta" th:src="@{/img/logo-cabecera.png}" alt="Huellitas">
+            <h1 class="titulo-form"><i class="fa-solid fa-paw"></i> Crear Cuenta</h1>
+            <p class="subtitulo-form">Regístrate y ayúdanos a encontrar un hogar para más perritos</p>
+
+            <div th:replace="~{fragmentos :: alertas}"></div>
+
+            <form autocomplete="off" th:action="@{/registro}" method="post">
+                <div class="campo">
+                    <i class="icono fa-solid fa-user"></i>
+                    <input class="form-control" type="text" name="nombre" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${nombre}"
+                           placeholder="Nombre completo" maxlength="100" required>
+                </div>
+                <div class="campo">
+                    <i class="icono fa-regular fa-envelope"></i>
+                    <input class="form-control" type="email" name="correo" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${correo}"
+                           placeholder="Correo electrónico" required>
+                </div>
+                <div class="campo">
+                    <i class="icono fa-solid fa-phone"></i>
+                    <input class="form-control" type="tel" name="telefono" autocomplete="off" readonly onfocus="this.removeAttribute(\'readonly\')" th:value="${telefono}"
+                           placeholder="Teléfono" maxlength="20" required>
+                </div>
+                <div class="campo">
+                    <i class="icono fa-solid fa-lock"></i>
+                    <input class="form-control" type="password" name="contrasena" autocomplete="new-password" readonly onfocus="this.removeAttribute(\'readonly\')"
+                           placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
+                </div>
+                <div class="campo">
+                    <i class="icono fa-solid fa-lock"></i>
+                    <input class="form-control" type="password" name="confirmar" autocomplete="new-password" readonly onfocus="this.removeAttribute(\'readonly\')"
+                           placeholder="Confirmar contraseña" minlength="8" required>
+                </div>
+                <button class="btn-huella btn-bloque btn-grande" type="submit"><i class="fa-solid fa-paw"></i> Registrarse</button>
+            </form>
+
+            <p class="pie-form">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

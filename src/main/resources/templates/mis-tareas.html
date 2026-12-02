@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Mis tareas')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('mis-tareas')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-list-check"></i> Mis tareas</h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<p class="vacio" th:if="${#lists.isEmpty(tareas)}">Todavía no tienes tareas asignadas.</p>
+<div class="tarjetas-solicitud">
+    <article class="solicitud" th:each="t : ${tareas}">
+        <div class="solicitud-cabecera">
+            <h3 th:text="${t.titulo}">Tarea</h3>
+            <span class="insignia" th:classappend="${'estado-' + t.estado.name().toLowerCase()}" th:text="${t.estado.etiqueta}">Estado</span>
+        </div>
+        <ul class="datos">
+            <li><i class="fa-solid fa-tag"></i> <span th:text="${t.tipo}">Tipo</span></li>
+            <li th:if="${t.mascota != null}"><i class="fa-solid fa-dog"></i> <a th:href="@{/mascotas/{id}(id=${t.mascota.id})}" th:text="${t.mascota.nombre}">Mascota</a></li>
+            <li th:if="${t.descripcion != null}"><i class="fa-regular fa-comment"></i> <span th:text="${t.descripcion}">…</span></li>
+            <li><i class="fa-regular fa-calendar"></i> Límite: <span th:text="${t.fechaLimiteTexto}">fecha</span> <span class="insignia estado-inactivo" th:if="${t.estaVencida()}">Vencida</span></li>
+            <li><i class="fa-solid fa-user"></i> Asignada por <span th:text="${t.creadaPor.nombre}">Coordinador</span></li>
+        </ul>
+        <div class="botones" th:if="${t.estado.name() != 'COMPLETADA'}">
+            <form th:if="${t.estado.name() == 'PENDIENTE'}" th:action="@{/mis-tareas/{id}/estado(id=${t.id})}" method="post">
+                <input type="hidden" name="nuevo" value="EN_CURSO"><button class="btn-huella btn-huella-suave btn-pequeno" type="submit">Empezar</button></form>
+            <form th:action="@{/mis-tareas/{id}/estado(id=${t.id})}" method="post">
+                <input type="hidden" name="nuevo" value="COMPLETADA"><button class="btn-huella btn-pequeno" type="submit"><i class="fa-solid fa-check"></i> Marcar completada</button></form>
+        </div>
+    </article>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

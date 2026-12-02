@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Ficha de ingreso')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('registrar')}"></nav>
+        <main class="tarjeta-grande">
+<div class="titulo-pagina"><h1><i class="fa-solid fa-paw"></i> <span th:text="${m == null} ? 'Registrar ingreso' : 'Editar ficha'">Registrar</span></h1></div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<form th:action="${m == null} ? @{/mascotas/nueva} : @{/mascotas/{id}/editar(id=${m.id})}" method="post" enctype="multipart/form-data" class="form-mascota">
+    <section class="form-seccion">
+        <h2><span class="num">1</span> Datos de la mascota</h2>
+        <div class="f-grid">
+            <div class="f-campo f-ancho"><label for="nombre">Nombre *</label>
+                <input class="form-control" id="nombre" type="text" name="nombre" th:value="${f.nombre}" maxlength="100" placeholder="Ej: Rocky" required></div>
+            <div class="f-campo"><label for="especie">Especie *</label>
+                <select class="form-select" id="especie" name="especie" required>
+                    <option value="" disabled th:selected="${f.especie == null}">Elige una opción</option>
+                    <option th:each="e : ${especies}" th:value="${e}" th:text="${e}" th:selected="${e == f.especie}">Perro</option>
+                </select></div>
+            <div class="f-campo"><label for="sexo">Sexo</label>
+                <select class="form-select" id="sexo" name="sexo">
+                    <option value="">No sé</option>
+                    <option th:each="e : ${sexos}" th:value="${e}" th:text="${e}" th:selected="${e == f.sexo}">Macho</option>
+                </select></div>
+            <div class="f-campo"><label for="tamano">Tamaño</label>
+                <select class="form-select" id="tamano" name="tamano">
+                    <option value="">No sé</option>
+                    <option th:each="e : ${tamanos}" th:value="${e}" th:text="${e}" th:selected="${e == f.tamano}">Pequeño</option>
+                </select></div>
+            <div class="f-campo"><label for="edadAnios">Edad: años</label>
+                <input class="form-control" id="edadAnios" type="number" name="edadAnios" min="0" max="40" th:value="${f.edadAnios}" placeholder="0"></div>
+            <div class="f-campo"><label for="edadMeses">Edad: meses</label>
+                <input class="form-control" id="edadMeses" type="number" name="edadMeses" min="0" max="11" th:value="${f.edadMeses}" placeholder="0"></div>
+        </div>
+    </section>
+
+    <section class="form-seccion">
+        <h2><span class="num">2</span> Datos del rescate</h2>
+        <div class="f-grid">
+            <div class="f-campo"><label for="fechaIngreso">Fecha de ingreso</label>
+                <input class="form-control" id="fechaIngreso" type="date" name="fechaIngreso" th:value="${f.fechaIngreso}" th:max="${hoy}"></div>
+            <div class="f-campo f-doble"><label for="lugarRescate">Lugar donde fue encontrada *</label>
+                <input class="form-control" id="lugarRescate" type="text" name="lugarRescate" th:value="${f.lugarRescate}" maxlength="200" placeholder="Ej: Barrio Los Pinos, cerca al parque" required></div>
+            <div class="f-campo f-ancho"><label for="condicionInicial">Condición inicial (cómo llegó)</label>
+                <input class="form-control" id="condicionInicial" type="text" name="condicionInicial" th:value="${f.condicionInicial}" maxlength="300" placeholder="Ej: desnutrida, con una herida leve"></div>
+            <div class="f-campo f-ancho"><label for="observacionesRescate">Observaciones del rescate</label>
+                <textarea class="form-control" id="observacionesRescate" name="observacionesRescate" rows="3" maxlength="1000" placeholder="Cualquier detalle que ayude a cuidarla"
+                          th:text="${f.observacionesRescate}"></textarea></div>
+        </div>
+    </section>
+
+    <section class="form-seccion">
+        <h2><span class="num">3</span> Descripción y foto</h2>
+        <div class="f-grid">
+            <div class="f-campo f-ancho"><label for="descripcion">Descripción (la verá quien quiera adoptarla)</label>
+                <textarea class="form-control" id="descripcion" name="descripcion" rows="3" maxlength="1000" placeholder="Cómo es su carácter, qué le gusta…"
+                          th:text="${f.descripcion}"></textarea></div>
+            <div class="f-campo f-ancho campo-foto"><label for="foto" th:text="${m == null} ? 'Foto (opcional)' : 'Cambiar foto principal (opcional)'">Foto</label>
+                <input class="form-control" type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG o WebP, hasta 2 MB. Se reduce automáticamente para que cargue rápido.</small>
+                <div id="avisoFoto" class="aviso-foto"></div>
+                <img id="vistaPrevia" class="vista-previa d-none" alt="Vista previa de la foto">
+            </div>
+        </div>
+        <p class="estado-inicial" th:if="${m == null}">Estado inicial: <span class="insignia estado-rescatada">Rescatada</span></p>
+    </section>
+
+    <div class="botones botones-centro">
+        <button class="btn-huella" type="submit"><i class="fa-regular fa-floppy-disk"></i> Guardar</button>
+        <a class="btn-huella btn-huella-suave" th:href="${m == null} ? @{/menu} : @{/mascotas/{id}(id=${m.id})}"><i class="fa-solid fa-xmark"></i> Cancelar</a>
+    </div>
+</form>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/foto.js}"></script>
+</body>
+</html>

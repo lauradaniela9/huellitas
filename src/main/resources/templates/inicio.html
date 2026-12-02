@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- HU-01 / RF-09: página de inicio pública (pantalla completa) -->
+<head th:replace="~{fragmentos :: cabeza('Inicio')}"></head>
+<body class="fondo-plano">
+<div class="inicio-pantalla">
+
+    <!-- Nubes rosas dibujadas en vectores: quedan nítidas en cualquier pantalla -->
+    <svg class="ola" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,150 C220,90 420,80 640,120 C860,160 1000,170 1180,120 C1290,90 1380,80 1440,95 L1440,260 L0,260 Z" fill="#FDD0E1"/>
+        <path d="M0,205 C200,165 420,160 640,185 C880,212 1080,200 1260,170 C1340,157 1400,155 1440,160 L1440,260 L0,260 Z" fill="#FCBAD3"/>
+    </svg>
+
+    <!-- Huellitas, corazones y huesitos por toda la pantalla (iconos vectoriales) -->
+    <i class="deco paw fa-solid fa-paw" style="top:19%;left:2%;font-size:2.6rem;transform:rotate(-15deg)"></i>
+    <i class="deco corazon fa-solid fa-heart" style="top:30%;left:4%;font-size:1.5rem"></i>
+    <i class="deco paw suave fa-solid fa-paw" style="top:40%;left:1.2%;font-size:1.8rem;transform:rotate(15deg)"></i>
+    <i class="deco bone fa-solid fa-bone" style="top:68%;left:1.5%;font-size:2.4rem;transform:rotate(-30deg)"></i>
+    <i class="deco paw fa-solid fa-paw" style="bottom:24%;left:25%;font-size:2.8rem;transform:rotate(-12deg)"></i>
+    <i class="deco paw suave fa-solid fa-paw" style="top:31%;left:41%;font-size:1.8rem;transform:rotate(18deg)"></i>
+    <i class="deco corazon fa-regular fa-heart" style="top:24%;left:30%;font-size:1.6rem"></i>
+    <i class="deco paw fa-solid fa-paw" style="top:14%;left:36%;font-size:2.2rem;transform:rotate(-20deg)"></i>
+    <i class="deco corazon fa-solid fa-heart" style="top:13%;left:55%;font-size:1.4rem"></i>
+    <i class="deco bone suave fa-solid fa-bone" style="top:11%;left:62%;font-size:2.2rem;transform:rotate(28deg)"></i>
+    <i class="deco paw suave fa-solid fa-paw" style="top:12%;left:76%;font-size:2.4rem;transform:rotate(14deg)"></i>
+    <i class="deco corazon fa-regular fa-heart" style="top:10%;left:86%;font-size:1.8rem;transform:rotate(12deg)"></i>
+    <i class="deco paw fa-solid fa-paw" style="top:9%;left:93%;font-size:2.6rem;transform:rotate(18deg)"></i>
+    <i class="deco bone fa-solid fa-bone" style="top:15%;left:96%;font-size:2.2rem;transform:rotate(-30deg)"></i>
+    <i class="deco paw fa-solid fa-paw" style="top:55%;left:34%;font-size:1.8rem;transform:rotate(20deg)"></i>
+    <i class="deco corazon fa-solid fa-heart" style="top:48%;left:44%;font-size:1.3rem"></i>
+    <i class="deco paw suave fa-solid fa-paw" style="bottom:30%;left:14%;font-size:2.2rem;transform:rotate(-8deg)"></i>
+    <i class="deco corazon fa-regular fa-heart" style="bottom:27%;left:36%;font-size:1.8rem"></i>
+    <i class="deco bone suave fa-solid fa-bone" style="bottom:19%;left:44%;font-size:2.3rem;transform:rotate(-22deg)"></i>
+    <i class="deco paw fa-solid fa-paw" style="bottom:12%;left:8%;font-size:2.4rem;transform:rotate(14deg)"></i>
+    <i class="deco corazon fa-regular fa-heart" style="top:22%;right:1.5%;font-size:2.2rem;transform:rotate(-10deg)"></i>
+    <i class="deco bone fa-solid fa-bone" style="top:38%;right:1%;font-size:2.8rem;transform:rotate(-32deg)"></i>
+    <i class="deco paw fa-solid fa-paw" style="top:54%;right:1%;font-size:3.2rem;transform:rotate(12deg)"></i>
+    <i class="deco corazon fa-regular fa-heart" style="top:68%;right:1.5%;font-size:2.8rem"></i>
+    <i class="deco paw suave fa-solid fa-paw" style="bottom:14%;right:2%;font-size:2.4rem;transform:rotate(-14deg)"></i>
+    <i class="deco corazon fa-solid fa-heart" style="top:46%;right:3.2%;font-size:1.3rem"></i>
+    <svg class="rayitas" style="top:31%;right:45vw;width:80px" viewBox="0 0 80 80" aria-hidden="true">
+        <g stroke="#6B3A2A" stroke-width="7" stroke-linecap="round" fill="none">
+            <line x1="44" y1="8" x2="58" y2="30"/><line x1="22" y1="22" x2="42" y2="38"/><line x1="8" y1="50" x2="32" y2="52"/>
+        </g>
+    </svg>
+    <img class="hero-cachorro" th:src="@{/img/hero-cachorro.png}" alt="Cachorro sonriendo">
+
+    <header class="barra-superior">
+        <img class="logo-barra" th:src="@{/img/logo-cabecera.png}" alt="Huellitas">
+        <nav class="barra-pildora">
+            <a class="activo" th:href="@{/}"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a th:href="@{/adoptar}"><i class="fa-solid fa-paw"></i> Adoptar</a>
+            <a href="#nosotros"><i class="fa-solid fa-heart"></i> Nosotros</a>
+        </nav>
+        <a class="btn-huella" th:href="@{/login}"><i class="fa-solid fa-user"></i> Iniciar sesión</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-texto">
+            <h1 class="visually-hidden">Huellitas · Adopta · Cuida · Ama</h1>
+            <img class="hero-titulo" th:src="@{/img/hero-titulo.png}" alt="Huellitas · Adopta · Cuida · Ama">
+            <p class="hero-frase">Dale un hogar a un perrito<br>y cambia su vida para siempre <i class="fa-regular fa-heart"></i></p>
+            <a class="btn-huella" th:href="@{/registro}">
+                <i class="fa-solid fa-paw"></i> Crear mi cuenta <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- Secciones agregadas debajo de la pantalla principal (la pantalla de arriba no cambia) -->
+<div class="inicio-extra">
+    <section class="bloque-disponibles" id="disponibles">
+        <svg class="disponibles-onda-arriba" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,30 C1200,75 960,0 720,35 C480,70 240,5 0,40 Z" fill="#FCBAD3"/></svg>
+        <i class="disponibles-deco paw-izq fa-solid fa-paw" aria-hidden="true"></i>
+        <i class="disponibles-deco paw-der fa-solid fa-paw" aria-hidden="true"></i>
+        <svg class="disponibles-onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,36 C240,64 480,10 720,32 C960,54 1200,12 1440,40 L1440,60 L0,60 Z" fill="#FFF1E4"/></svg>
+
+        <div class="disponibles-cabecera">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <h2 class="titulo-carrusel">Mascotas que buscan hogar</h2>
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="disponibles-corazon" aria-hidden="true">
+            <span class="linea"></span>
+            <i class="fa-solid fa-heart"></i>
+            <span class="linea"></span>
+        </div>
+
+        <p class="texto-nosotros" th:if="${#lists.isEmpty(destacadas)}">Por ahora no hay mascotas disponibles. Vuelve pronto: el equipo del refugio las está cuidando.</p>
+
+        <div class="carrusel-mascotas" th:unless="${#lists.isEmpty(destacadas)}" data-carrusel aria-roledescription="carrusel" aria-label="Mascotas que buscan hogar">
+            <div class="carrusel-escenario">
+                <div class="carrusel-ventana">
+                    <div class="carrusel-pista" data-carrusel-pista>
+                        <article class="tarjeta-mascota tarjeta-carrusel"
+                                 th:each="m, i : ${destacadas}"
+                                 th:with="desc=${#strings.toLowerCase(m.descripcion != null ? m.descripcion : '')}"
+                                 th:classappend="${i.index == 0 ? 'activa' : (i.index == 1 ? 'siguiente' : (i.index == (#lists.size(destacadas) - 1) ? 'anterior' : 'oculta'))}"
+                                 th:attr="aria-label=${m.nombre}">
+                            <div class="tm-foto">
+                                <img th:if="${m.tieneFoto()}" loading="lazy" th:src="@{/mascotas/{id}/foto(id=${m.id},v=${m.foto.id})}" th:alt="${'Foto de ' + m.nombre}">
+                                <div class="foto-defecto" th:unless="${m.tieneFoto()}"><i class="fa-solid fa-paw"></i></div>
+                                <span class="tm-etiqueta"><i class="fa-solid fa-paw"></i> Adoptable</span>
+                            </div>
+                            <div class="tm-cuerpo">
+                                <h3 class="tm-nombre-carrusel"><i class="fa-solid fa-paw" aria-hidden="true"></i> <span th:text="${m.nombre}">Nombre</span></h3>
+                                <div class="tm-detalle">
+                                    <p class="tm-descripcion" th:text="${!#strings.isEmpty(m.descripcion) ? m.descripcion : 'Busca una familia que le dé mucho amor y compañía.'}">Descripción corta de la mascota.</p>
+                                    <ul class="tm-lista">
+                                        <li>
+                                            <i class="fa-solid" th:classappend="${m.especie == 'Perro' ? 'fa-dog' : (m.especie == 'Gato' ? 'fa-cat' : 'fa-paw')}" aria-hidden="true"></i>
+                                            <span th:text="${m.especie}">Perro</span>
+                                        </li>
+                                        <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span th:text="${m.edadTexto}">Edad</span></li>
+                                        <li>
+                                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                                            <span th:text="${#strings.contains(desc, 'energ') or #strings.contains(desc, 'juguet') or #strings.contains(desc, 'curios') ? 'Juego y curiosidad' : (#strings.contains(desc, 'tranquil') ? 'Calma y dulzura' : 'Cariño y compañía')}">Cariño y compañía</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <a class="tm-conocer" th:href="@{/adoptar/{id}(id=${m.id})}"><i class="fa-solid fa-paw" aria-hidden="true"></i> Conocer</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <button class="carrusel-lateral carrusel-lateral-prev" type="button" data-carrusel-prev aria-label="Mascota anterior" title="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button class="carrusel-lateral carrusel-lateral-next" type="button" data-carrusel-next aria-label="Mascota siguiente" title="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="carrusel-controles" data-carrusel-controles hidden>
+                <button class="carrusel-flecha" type="button" data-carrusel-prev aria-label="Mascota anterior" title="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <div class="carrusel-puntos" data-carrusel-puntos role="group" aria-label="Posiciones del carrusel"></div>
+                <button class="carrusel-flecha" type="button" data-carrusel-next aria-label="Mascota siguiente" title="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        <p class="texto-centro disponibles-ver"><a class="btn-ver-todas" th:href="@{/adoptar}"><i class="fa-solid fa-paw" aria-hidden="true"></i> Ver todas las mascotas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    </section>
+    <section class="bloque-crema" id="como-funciona">
+        <i class="deco paw fa-solid fa-paw" style="top:8%;left:2%;font-size:2.4rem;transform:rotate(-14deg)"></i><i class="deco corazon fa-solid fa-heart" style="top:30%;left:1.5%;font-size:1.4rem"></i><i class="deco paw suave fa-solid fa-paw" style="bottom:14%;left:3%;font-size:1.8rem;transform:rotate(16deg)"></i><i class="deco corazon fa-regular fa-heart" style="top:10%;right:3%;font-size:1.8rem;transform:rotate(10deg)"></i><i class="deco paw fa-solid fa-paw" style="top:42%;right:1.5%;font-size:2.4rem;transform:rotate(18deg)"></i><i class="deco bone suave fa-solid fa-bone" style="bottom:18%;right:4%;font-size:2.2rem;transform:rotate(-28deg)"></i>
+        <h2 class="titulo-seccion"><i class="fa-solid fa-heart"></i> Así cuidamos a cada mascota <i class="fa-solid fa-heart"></i></h2>
+        <ol class="pasos">
+            <li><span class="paso-num">1</span><h3>Rescatamos</h3><p>Registramos su ingreso: dónde la encontramos y en qué estado llegó.</p></li>
+            <li><span class="paso-num">2</span><h3>La atiende el veterinario</h3><p>Evaluaciones médicas y vacunas quedan guardadas en su ficha.</p></li>
+            <li><span class="paso-num">3</span><h3>La cuidan los voluntarios</h3><p>Paseos, alimentación y cuidados diarios se registran en su historial.</p></li>
+            <li><span class="paso-num">4</span><h3>Buscamos su hogar</h3><p>Cuando está sana y lista, queda apta y puedes solicitar su adopción.</p></li>
+        </ol>
+    </section>
+
+    <!-- Historias de adopciones ya concretadas, entre "Así cuidamos..." y "Nosotros" -->
+    <section class="bloque-hogares" id="hogares">
+        <i class="deco paw fa-solid fa-paw" style="top:10%;left:2%;font-size:2.2rem;transform:rotate(-16deg)"></i>
+        <i class="deco corazon fa-regular fa-heart" style="top:26%;left:4%;font-size:1.5rem"></i>
+        <i class="deco bone suave fa-solid fa-bone" style="bottom:16%;left:3%;font-size:2rem;transform:rotate(24deg)"></i>
+        <i class="deco corazon fa-solid fa-heart" style="top:12%;right:3%;font-size:1.6rem"></i>
+        <i class="deco paw suave fa-solid fa-paw" style="top:44%;right:1.5%;font-size:2.2rem;transform:rotate(14deg)"></i>
+        <i class="deco bone fa-solid fa-bone" style="bottom:18%;right:3.5%;font-size:2rem;transform:rotate(-28deg)"></i>
+        <h2 class="titulo-seccion"><i class="fa-solid fa-heart"></i> Mascotas que encontraron hogar <i class="fa-solid fa-heart"></i></h2>
+        <p class="texto-nosotros">Cada adopción cambia dos vidas. Estas familias ya no imaginan su día a día sin su peludo compañero.</p>
+        <div class="rejilla-hogares">
+            <article class="tarjeta-hogar">
+                <div class="foto-hogar">
+                    <!-- Unsplash: photo-1762500824959-ad78b31b4161 -->
+                    <img loading="lazy" th:src="@{/img/hogares/familia-nala.jpg}" alt="Familia descansando en casa con su perra Nala">
+                    <span class="hogar-corazon"><i class="fa-solid fa-heart"></i></span>
+                </div>
+                <div class="hogar-cuerpo">
+                    <h3><i class="fa-solid fa-paw"></i> Nala</h3>
+                    <p>Duerme entre dos niños y ya no le importa compartir la manta.</p>
+                    <span class="hogar-etiqueta"><i class="fa-solid fa-house-chimney"></i> Encontró hogar</span>
+                </div>
+            </article>
+            <article class="tarjeta-hogar">
+                <div class="foto-hogar">
+                    <!-- Unsplash: photo-1581579186913-45ac3e6efe93 -->
+                    <img loading="lazy" th:src="@{/img/hogares/familia-tito.jpg}" alt="Familia bañando en el jardín a su perro Tito">
+                    <span class="hogar-corazon"><i class="fa-solid fa-heart"></i></span>
+                </div>
+                <div class="hogar-cuerpo">
+                    <h3><i class="fa-solid fa-paw"></i> Tito</h3>
+                    <p>Llegó tímido; hoy mueve la cola cada vez que su familia abre la puerta.</p>
+                    <span class="hogar-etiqueta"><i class="fa-solid fa-house-chimney"></i> Encontró hogar</span>
+                </div>
+            </article>
+            <article class="tarjeta-hogar">
+                <div class="foto-hogar">
+                    <!-- Unsplash: photo-1740679953679-23433eaf3156 -->
+                    <img loading="lazy" th:src="@{/img/hogares/familia-mimi.jpg}" alt="Dos niñas sentadas en el suelo con su gata Mimi">
+                    <span class="hogar-corazon"><i class="fa-solid fa-heart"></i></span>
+                </div>
+                <div class="hogar-cuerpo">
+                    <h3><i class="fa-solid fa-paw"></i> Mimi</h3>
+                    <p>Encontró su sitio entre los cuentos, las cobijas y las dos niñas.</p>
+                    <span class="hogar-etiqueta"><i class="fa-solid fa-house-chimney"></i> Encontró hogar</span>
+                </div>
+            </article>
+            <article class="tarjeta-hogar">
+                <div class="foto-hogar">
+                    <!-- Unsplash: photo-1705363134717-0210c88d2689 -->
+                    <img loading="lazy" th:src="@{/img/hogares/familia-pipo.jpg}" alt="Grupo de personas sentadas en el sofá con su perro Pipo">
+                    <span class="hogar-corazon"><i class="fa-solid fa-heart"></i></span>
+                </div>
+                <div class="hogar-cuerpo">
+                    <h3><i class="fa-solid fa-paw"></i> Pipo</h3>
+                    <p>Se quedó con el sofá, la mesa y un lugar permanente en las fotos.</p>
+                    <span class="hogar-etiqueta"><i class="fa-solid fa-house-chimney"></i> Encontró hogar</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="bloque-rosa" id="nosotros">
+        <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,30 C1200,75 960,0 720,35 C480,70 240,5 0,40 Z" fill="#FFF1E4"/></svg>
+        <i class="deco corazon fa-regular fa-heart" style="top:22%;left:12%;font-size:1.8rem"></i><i class="deco paw suave fa-solid fa-paw" style="top:34%;left:20%;font-size:1.6rem;transform:rotate(14deg)"></i><i class="deco bone fa-solid fa-bone" style="bottom:22%;left:2%;font-size:2.2rem;transform:rotate(-30deg)"></i><i class="deco corazon fa-solid fa-heart" style="top:20%;right:6%;font-size:1.6rem"></i><i class="deco paw fa-solid fa-paw" style="top:46%;right:2%;font-size:2.2rem;transform:rotate(16deg)"></i><i class="deco bone suave fa-solid fa-bone" style="bottom:14%;left:46%;font-size:2rem;transform:rotate(-22deg)"></i>
+        <h2 class="titulo-seccion">Nosotros</h2>
+        <p class="texto-nosotros">Huellitas es un refugio que rescata perros y les ayuda a encontrar una familia. Rescatistas, veterinarios, voluntarios y coordinadores trabajan juntos para que ninguna mascota pierda su historial.</p>
+        <div class="objetivos">
+            <div class="objetivo"><i class="fa-solid fa-life-ring"></i><h3>Rescatar</h3><p>Recibir a los animales que necesitan ayuda.</p></div>
+            <div class="objetivo"><i class="fa-solid fa-stethoscope"></i><h3>Cuidar</h3><p>Atención veterinaria y cuidado diario.</p></div>
+            <div class="objetivo"><i class="fa-solid fa-house-chimney"></i><h3>Dar un hogar</h3><p>Acompañar adopciones responsables.</p></div>
+        </div>
+    </section>
+
+    <footer class="bloque-cafe" id="contacto">
+        <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,40 C1200,5 960,75 720,38 C480,5 240,70 0,30 Z" fill="#FBDDE8"/></svg>
+        <i class="deco paw fa-solid fa-paw" style="top:22%;left:1.5%;font-size:1.6rem;transform:rotate(-12deg)"></i><i class="deco corazon fa-solid fa-heart" style="top:60%;left:20%;font-size:1rem"></i><i class="deco bone fa-solid fa-bone" style="top:30%;left:36%;font-size:1.8rem;transform:rotate(-28deg)"></i><i class="deco corazon fa-regular fa-heart" style="bottom:10%;left:48%;font-size:1.4rem"></i><i class="deco paw fa-solid fa-paw" style="top:55%;right:1.5%;font-size:2rem;transform:rotate(14deg)"></i>
+        <h2 class="contacto-titulo">Contacto</h2>
+        <ul class="contacto-lista">
+            <li th:if="${!#strings.isEmpty(contacto['correo'])}"><i class="fa-regular fa-envelope"></i> <span th:text="${contacto['correo']}">correo</span></li>
+            <li th:if="${!#strings.isEmpty(contacto['telefono'])}"><i class="fa-solid fa-phone"></i> <span th:text="${contacto['telefono']}">teléfono</span></li>
+            <li th:if="${!#strings.isEmpty(contacto['direccion'])}"><i class="fa-solid fa-location-dot"></i> <span th:text="${contacto['direccion']}">dirección</span></li>
+            <li th:if="${!#strings.isEmpty(contacto['horario'])}"><i class="fa-regular fa-clock"></i> <span th:text="${contacto['horario']}">horario</span></li>
+        </ul>
+        <p class="pie-nota"><i class="fa-solid fa-bone"></i> Huellitas · Adopta, cuida, ama</p>
+    </footer>
+</div>
+<script th:src="@{/js/carrusel.js}"></script>
+</body>
+</html>

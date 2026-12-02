@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza('Panel')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu('inicio')}"></nav>
+        <main class="tarjeta-grande">
+<div class="bienvenida">
+    <div class="bienvenida-texto">
+        <h1>¡Hola, <span th:text="${usuarioActual.nombre}">Nombre</span>!</h1>
+        <p>Estas son tus tareas de hoy.</p>
+        <span class="insignia" th:classappend="${'rol-' + usuarioActual.rol.name().toLowerCase()}" th:text="${usuarioActual.rol.etiqueta}">Rol</span>
+    </div>
+    <img class="guino" th:src="@{/img/perrito-guino.png}" alt="Perrito que guiña">
+</div>
+<div th:replace="~{fragmentos :: alertas}"></div>
+<div class="estadisticas">
+<a class="estadistica" th:href="@{/mis-tareas}"><i class="fa-solid fa-hourglass-half"></i><strong th:text="${panel['pendientes']}">0</strong><span>Tareas pendientes</span></a>
+<div class="estadistica"><i class="fa-solid fa-person-walking"></i><strong th:text="${panel['enCurso']}">0</strong><span>En curso</span></div>
+<div class="estadistica"><i class="fa-solid fa-circle-check"></i><strong th:text="${panel['completadas']}">0</strong><span>Completadas</span></div>
+<a class="estadistica" th:href="@{/cuidados}"><i class="fa-solid fa-bowl-food"></i><strong th:text="${panel['cuidados']}">0</strong><span>Cuidados registrados</span></a>
+</div>
+<div class="dos-columnas">
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-list-check"></i> Tareas por hacer</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['abiertas'])}">No tienes tareas abiertas. ¡Buen trabajo!</p>
+        <ul class="lista-simple">
+            <li th:each="t : ${panel['abiertas']}">
+                <span><strong th:text="${t.titulo}">Tarea</strong><small th:if="${t.mascota != null}"> · <span th:text="${t.mascota.nombre}">Mascota</span></small></span>
+                <span class="insignia" th:classappend="${'estado-' + t.estado.name().toLowerCase()}" th:text="${t.estado.etiqueta}">Estado</span>
+            </li>
+        </ul>
+        <a class="btn-huella btn-pequeno" th:href="@{/mis-tareas}">Ir a mis tareas</a>
+    </section>
+    <section class="panel-form">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Tus últimos cuidados</h2>
+        <p class="vacio" th:if="${#lists.isEmpty(panel['ultimosCuidados'])}">Todavía no has registrado cuidados.</p>
+        <ul class="lista-simple">
+            <li th:each="e : ${panel['ultimosCuidados']}">
+                <span><a th:href="@{/mascotas/{id}(id=${e.mascota.id})}" th:text="${e.mascota.nombre}">Mascota</a>: <span th:text="${e.detalle}">Paseo</span></span>
+                <small th:text="${e.fechaTexto}">fecha</small>
+            </li>
+        </ul>
+    </section>
+</div>
+<div class="accesos">
+    <a class="opcion" th:href="@{/cuidados}"><i class="fa-solid fa-bowl-food"></i> Registrar paseo o alimentación</a>
+    <a class="opcion" th:href="@{/mascotas}"><i class="fa-solid fa-dog"></i> Ver mascotas</a>
+</div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

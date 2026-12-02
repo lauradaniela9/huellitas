@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- HU-01 / RF-01: iniciar sesión -->
+<head th:replace="~{fragmentos :: cabeza('Iniciar sesión')}"></head>
+<body class="fondo-plano pagina-centro">
+<div th:replace="~{fragmentos :: adornos-lados}"></div>
+<main class="auth-panel auth-login">
+
+    <section class="auth-imagen">
+        <img th:src="@{/img/ilustracion-login.jpg}" alt="Cachorro dando la bienvenida">
+    </section>
+
+    <section class="auth-formulario">
+        <div class="tarjeta-form">
+            <a class="volver" th:href="@{/}"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+            <img class="logo-tarjeta" th:src="@{/img/logo-cabecera.png}" alt="Huellitas">
+            <h1 class="titulo-form"><i class="fa-solid fa-paw"></i> Iniciar Sesión</h1>
+            <p class="subtitulo-form">Accede a tu cuenta para seguir ayudando a nuestros perritos</p>
+
+            <div th:replace="~{fragmentos :: alertas}"></div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="campo">
+                    <i class="icono fa-regular fa-envelope"></i>
+                    <input class="form-control" type="email" name="correo" th:value="${correo}"
+                           placeholder="Correo electrónico" required autofocus>
+                </div>
+                <div class="campo">
+                    <i class="icono fa-solid fa-lock"></i>
+                    <input class="form-control" type="password" id="contrasena" name="contrasena"
+                           placeholder="Contraseña" required>
+                    <button class="ojo" type="button" data-ver="contrasena" aria-label="Ver contraseña">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+                <button class="btn-huella btn-bloque btn-grande" type="submit"><i class="fa-solid fa-paw"></i> Ingresar</button>
+            </form>
+
+            <p class="pie-form">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
+        </div>
+    </section>
+
+</main>
+<script th:src="@{/js/contrasena.js}"></script>
+</body>
+</html>

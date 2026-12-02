@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- RF-06: pantalla "Acceso no permitido" -->
+<head th:replace="~{fragmentos :: cabeza('Acceso no permitido')}"></head>
+<body>
+<div class="app">
+    <header th:replace="~{fragmentos :: cabecera}"></header>
+    <div class="app-cuerpo">
+        <nav th:replace="~{fragmentos :: menu(null)}"></nav>
+        <main class="tarjeta-grande texto-centro">
+            <i class="fa-solid fa-lock" style="font-size:3.5rem;color:var(--rosa-fuerte)"></i>
+            <h1 class="mt-3">Acceso no permitido</h1>
+            <p th:text="${mensaje != null} ? ${mensaje} : 'Tu rol no tiene permiso para entrar a esta pantalla.'">Tu rol no tiene permiso.</p>
+            <a class="btn-huella" th:href="@{/menu}"><i class="fa-solid fa-house"></i> Volver al inicio</a>
+        </main>
+    </div>
+</div>
+</body>
+</html>
